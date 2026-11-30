@@ -76,3 +76,23 @@ The script runs in a few seconds and rewrites everything in `tables/`, `figures/
 ## Licence
 
 The code in this repository is released under the MIT licence (see `LICENSE`). The data belong to the authors of the original paper and are not covered by this licence.
+
+## Part D – Critical Evaluation and Sensitivity Analysis
+
+The `critical_evaluation_d/` folder contains:
+
+- `critical_evaluation.R`: reproduces the baseline first-stage and 2SLS regressions and performs the sensitivity analysis.
+- `sensitivity_analysis.csv`: numerical results of the sensitivity analysis.
+- `sensitivity_plot.pdf`: graphical illustration of sensitivity to violations of the exclusion restriction.
+
+### How to run Part D
+
+1. Obtain the original dataset as described in the Data availability section.
+2. Install the required R packages: `haven` and `fixest`.
+3. Run `critical_evaluation.R` from the working directory containing the original dataset.
+
+Part D can be executed independently of Part C.
+
+The baseline IV estimate is 0.290559, the first-stage coefficient is 1.166205, and the estimation sample contains 74 observations.
+
+The sensitivity analysis evaluates how hypothetical violations of the exclusion restriction affect the estimated causal effect. No random seed is required.
