@@ -1,0 +1,33 @@
+\begin{tabular}{@{}l*{5}{c}@{}}
+\toprule
+ & \multicolumn{3}{c}{West of the Elbe} & \multicolumn{2}{c}{All polities} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+ & Weighted & Weighted, & Unweighted & Weighted & Unweighted \\
+ &  & overid. &  &  &  \\
+ & (1) & (2) & (3) & (4) & (5) \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Panel A. OLS}} \\
+Reform index & 0.281$^{**}$ & 0.281$^{**}$ & 0.220$^{*}$ & 0.268$^{**}$ & 0.191$^{*}$ \\
+ & (0.114) & (0.114) & (0.122) & (0.110) & (0.105) \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Panel B. First stage (dependent variable: reform index)}} \\
+Instrument $Z_{jt}$ & 1.166$^{***}$ &  & 1.116$^{***}$ & 1.006$^{***}$ & 0.960$^{***}$ \\
+ & (0.107) &  & (0.143) & (0.108) & (0.146) \\
+$F$-statistic, excluded instrument(s) & 118.0 & 41.4 & 60.9 & 86.7 & 43.3 \\
+\quad ACJR (2011) & [119.7] & [121.6] & [61.85] & [87.57] & [43.71] \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Panel C. Reduced form (dependent variable: urbanization rate; not in ACJR)}} \\
+Instrument $Z_{jt}$ & 0.339$^{**}$ &  & 0.227 & 0.285$^{**}$ & 0.185 \\
+ & (0.126) &  & (0.144) & (0.127) & (0.143) \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Panel D. 2SLS}} \\
+Reform index & 0.291$^{**}$ & 0.321$^{**}$ & 0.204 & 0.284$^{**}$ & 0.193 \\
+ & (0.111) & (0.121) & (0.135) & (0.119) & (0.151) \\
+\quad ACJR (2011) & 0.291 & 0.321 & 0.204 & 0.284 & 0.193 \\
+ & [0.102] & [0.112] & [0.124] & [0.112] & [0.143] \\
+Overidentification test, $p$-value &  & 0.259 [0.328] &  &  &  \\
+\midrule
+Observations & 74 & 74 & 74 & 109 & 109 \\
+Polities & 13 & 13 & 13 & 19 & 19 \\
+\bottomrule
+\end{tabular}

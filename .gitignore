@@ -1,0 +1,7 @@
+# authors' data and code: download from the replication package (see README)
+*.dta
+*.do
+# R session files
+.Rhistory
+.RData
+.Rproj.user/

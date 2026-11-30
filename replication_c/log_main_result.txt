@@ -1,0 +1,94 @@
+Run on 2026-11-30 21:47 | R version 4.3.3 (2024-02-29) | fixest 0.14.2 | haven 2.5.4 | ggplot2 3.4.4 | sandwich 3.1.0 
+
+== 1. Data checks ==
+Polity-years kept: 114 | polities: 19 | west of the Elbe: 13 
+Missing urbanization rates: 5 ( Rhineland 1700; Westphalia without Mark 1700; Brunswick 1700; Silesia 1700; Baden 1700 )
+Max |fpresenceXpostXtrend - fpresence x 1[t>1800] x t/1000| = 1.53e-06 (float storage)
+Max |rebuilt index - yearsref| over all 209 polity-years: 0 
+Table 1 averages (paper: treated 32.41/72.88, control west 16.31/54.46, east 25.1/61.46):
+  treated       1850:  32.41   1900:  72.88
+  control west  1850:  16.31   1900:  54.46
+  control east  1850:  25.10   1900:  61.46
+  control all   1850:  20.42   1900:  57.74
+Table 2 urbanization, west of the Elbe (ours, 3 decimals):
+         1700  1750   1800   1850   1875   1900
+treated 6.350 8.093 11.751 14.965 28.668 43.554
+control 5.492 7.660  8.447 12.384 22.221 35.604
+Max |ours - paper| (paper rounded to 2 decimals): 0.005 
+
+== 2. Table 6 ==
+
+Column (1): N = 74, polities = 13   [paper: N = 74, 13]
+  OLS          0.2808 (0.1142) p=0.030     [paper 0.281 (0.114)]
+  First stage  1.1662 (0.1074) p=0.0000   [paper 1.166 (0.107)]; SE with K=6: 0.1066
+  Reduced form 0.3389 (0.1262) p=0.020     [not in paper]; RF/FS = 0.2906
+  2SLS         0.2906 (0.1108) p=0.022     [paper 0.291 (0.102)]; SE without correction: 0.1020
+  First-stage F (cluster-robust, CR1): 117.96   [paper 119.70]; Stata-like F: 119.72; robust unclustered Stata-like F: 178.13
+
+Column (2): N = 74, polities = 13   [paper: N = 74, 13]
+  OLS          0.2808 (0.1142) p=0.030     [paper 0.281 (0.114)]
+  2SLS         0.3210 (0.1212) p=0.021     [paper 0.321 (0.112)]; SE without correction: 0.1116
+  First-stage F (cluster-robust, CR1): 41.41   [paper 121.60]; Stata-like F: 43.33; robust unclustered Stata-like F: 121.62
+  Hansen J (robust, unclustered, two-step GMM): J = 2.703, df = 2, p = 0.259   [paper p = 0.328]; J x (N-G)/N gives p = 0.328
+
+Column (3): N = 74, polities = 13   [paper: N = 69, 12]
+  OLS          0.2196 (0.1217) p=0.096     [paper 0.220 (0.122)]
+  First stage  1.1158 (0.1429) p=0.0000   [paper 1.116 (0.143)]; SE with K=6: 0.1419
+  Reduced form 0.2274 (0.1439) p=0.140     [not in paper]; RF/FS = 0.2038
+  2SLS         0.2038 (0.1346) p=0.156     [paper 0.204 (0.124)]; SE without correction: 0.1239
+  First-stage F (cluster-robust, CR1): 60.94   [paper 61.85]; Stata-like F: 61.85; robust unclustered Stata-like F: 138.92
+
+Column (4): N = 109, polities = 19   [paper: N = 109, 19]
+  OLS          0.2678 (0.1102) p=0.026     [paper 0.268 (0.110)]
+  First stage  1.0063 (0.1081) p=0.0000   [paper 1.006 (0.108)]; SE with K=6: 0.1075
+  Reduced form 0.2854 (0.1267) p=0.037     [not in paper]; RF/FS = 0.2837
+  2SLS         0.2837 (0.1186) p=0.028     [paper 0.284 (0.112)]; SE without correction: 0.1122
+  First-stage F (cluster-robust, CR1): 86.72   [paper 87.57]; Stata-like F: 87.57; robust unclustered Stata-like F: 137.60
+
+Column (5): N = 109, polities = 19   [paper: N = 109, 19]
+  OLS          0.1911 (0.1052) p=0.086     [paper 0.191 (0.105)]
+  First stage  0.9604 (0.1460) p=0.0000   [paper 0.960 (0.145)]; SE with K=6: 0.1453
+  Reduced form 0.1851 (0.1427) p=0.211     [not in paper]; RF/FS = 0.1928
+  2SLS         0.1928 (0.1510) p=0.218     [paper 0.193 (0.143)]; SE without correction: 0.1429
+  First-stage F (cluster-robust, CR1): 43.29   [paper 43.71]; Stata-like F: 43.71; robust unclustered Stata-like F: 112.74
+
+== 4. Interpretation ==
+Mean of t/1000 over post-1800 dates: 1.875 (range 1.850-1.900)
+First stage per year of French presence after 1800: 1.166 x 1.875 = 2.19 index points; x 19 years = 41.5; x 6 years = 13.1
+Reduced form per year of French presence after 1800: 0.339 x 1.875 = 0.635 pp; x 19 years = 12.1 pp
+Wald ratio RF/FS = 0.2906 = 2SLS 0.2906
+Reform-index gap 1900, treated vs control west: 18.43 points; x 2SLS = 5.35 pp
+Urbanization gap (treated - control west): 1750 0.43, 1800 3.30, 1900 7.95; change 1750-1900 = 7.52 pp; share explained = 0.71
+Weighted SD of urbanization 1900, west (Stata aweights): 13.92 (paper Table 2: 13.92); effect/SD = 0.38
+Ten more years of all four reforms (10 index points): 2.9 pp
+DWH column (1): coefficient on first-stage residual -0.038 (0.202), p = 0.85
+DWH column (3): coefficient on first-stage residual 0.046 (0.221), p = 0.84
+DWH column (4): coefficient on first-stage residual -0.040 (0.212), p = 0.85
+DWH column (5): coefficient on first-stage residual -0.004 (0.227), p = 0.99
+Lee, McCrary, Moreira and Porter (2022) threshold for a valid 5% t-test: F > 104.7
+
+== 5. Table 3, column 1 ==
+              Estimate Std. Error
+fpresence1750  -0.4910     0.2487
+fpresence1800  -0.2474     0.2251
+fpresence1850  -0.1603     0.2501
+fpresence1875   0.4021     0.3256
+fpresence1900   0.6339     0.4075
+Paper: -0.491 [0.249], -0.247 [0.225], -0.160 [0.250], 0.402 [0.326], 0.634 [0.408]
+Joint test 1850-1900: F = 3.406, p = 0.0532 [paper 0.0532]
+
+== 6. Figure ==
+Panel (a) values in 1800, 1815, 1850, 1900:
+                      group value.1800 value.1815 value.1850 value.1900
+                  Treatment       0.63       9.15      32.41      72.88
+     Control (whole sample)       0.35       2.25      20.42      57.74
+ Control (west of the Elbe)       0.65       1.99      16.31      54.46
+  year  n treated control diff     lo    hi
+1 1700  9    6.35    5.49 0.86  -7.49  9.20
+2 1750 13    8.09    7.66 0.43  -5.05  5.91
+3 1800 13   11.75    8.45 3.30  -2.14  8.75
+4 1850 13   14.96   12.38 2.58  -5.98 11.14
+5 1875 13   28.67   22.22 6.45  -9.26 22.15
+6 1900 13   43.55   35.60 7.95 -12.12 28.01
+
+Figures written. Done.
