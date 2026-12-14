@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did Napoleon’s reforms help Germany grow? A replication of Acemoglu et al. (2011)</title>
+<meta name="description" content="An interactive replication of Acemoglu, Cantoni, Johnson and Robinson (2011), The Consequences of Radical Reform: The French Revolution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+/* Site styles (shared with french-rule-map.html) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1430);--ink:light-dark(#121a33,#e8ecf7);--mut:light-dark(#4c5672,#a6b0cc);--line:light-dark(#d9deea,#2a3560);--blue:#14286b;--bt:#ffffff;--red:light-dark(#d7263d,#ff5a6c);--soft:light-dark(#f2f4fa,#141d42);--c2:light-dark(#8a93ad,#8f9abb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:20px;margin-top:1.4em}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--blue);color:var(--bt)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero p{color:#d7def3}
+.alt{background:var(--soft)}
+.tag{font-size:12px;color:var(--mut)}
+.notes{font-size:13px;color:var(--mut);margin-top:10px;max-width:none}
+ol,ul{padding-left:1.3em;max-width:70ch}
+li{margin-bottom:.4em}
+footer{background:var(--blue);color:#d7def3;font-size:14px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.mapw>div:first-child{position:relative}
+.mapw{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start}
+.mapfig{position:relative;aspect-ratio:800/640;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:light-dark(color-mix(in srgb,#3d8bd9 9%,#fff),#0f2b4d)}
+.plain{list-style:none;padding:0;margin:0 0 16px;font-size:14px}
+.plain li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0}
+.plain .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.plist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.plist li{break-inside:avoid;display:flex;gap:8px;align-items:baseline;margin-bottom:5px}
+.mkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin:12px 0}
+.mkey span{display:inline-flex;align-items:center;gap:6px}
+.mkey i{width:14px;height:14px;border-radius:50%;display:inline-block}
+@media(max-width:900px){.mapw{grid-template-columns:minmax(0,1fr)}}
+
+/* Site: the two new components, summary box and question cards */
+.eyebrow{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.dek{font-size:19px;line-height:1.55}
+.brief{background:var(--bg);color:var(--ink);border-radius:10px;padding:clamp(20px,2.6vw,32px);box-shadow:0 24px 48px -28px rgba(4,10,40,.7)}
+.brief .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.brief .hd b{font:700 22px/1.2 Spectral,Georgia,serif}
+.brief h3{margin:0 0 6px;font:600 12px/1.3 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.hero .brief p{color:var(--ink);max-width:none}
+.take{list-style:none;padding:0;margin:0;max-width:none;display:grid;gap:10px;counter-reset:t}
+.take li{counter-increment:t;display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 12px;margin:0}
+.take li::before{content:counter(t);width:24px;height:24px;margin-top:1px;border-radius:50%;font:600 12px/24px Inter,sans-serif;text-align:center;background:light-dark(#14286b,#7f97e6);color:light-dark(#fff,#0d1430)}
+.hero .brief .how{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin:18px 0 0}
+.how b{color:var(--ink)}
+.qs{list-style:none;padding:0;margin:28px 0 0;max-width:none;display:grid;gap:16px}
+.qs>li{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px clamp(18px,2.4vw,28px) 6px}
+.qh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
+.qh .no{font:500 30px/1 Spectral,Georgia,serif;color:var(--red)}
+.qh .qt{font:700 20px/1.2 Spectral,Georgia,serif}
+.qh .lv{margin-left:auto;font:600 11px/1.3 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.qs p{max-width:none}
+.qs details{border-top:1px solid var(--line)}
+.qs summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:600;color:var(--mut)}
+.qs summary:hover{color:var(--ink)}
+.qs details p{color:var(--mut);font-size:15px}
+.sub{color:var(--mut)}
+.foot{margin:0;max-width:none}
+
+
+/* Navigation, map frame, results table and chart */
+html{color-scheme:light;scroll-behavior:smooth}
+section{scroll-margin-top:44px}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px 22px;overflow-x:auto;padding:10px max(5vw,16px);font-size:14px;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
+nav b{font:700 15px/1.6 Spectral,Georgia,serif;margin-right:auto;color:var(--ink)}
+.lede{font-size:18px;line-height:1.55;max-width:70ch}
+.how-to{font-size:14px;color:var(--mut);max-width:80ch}
+#mapframe{width:100%;height:700px;border:0;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 14px}
+.ctl .lab{font-size:13px;color:var(--mut);margin-right:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;vertical-align:middle}
+.seg button{font:inherit;font-size:13px;min-height:40px;padding:0 12px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.res{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;background:var(--bg)}
+.tbl caption{text-align:left;font:600 13px/1.4 Inter,sans-serif;color:var(--mut);padding-bottom:8px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+.tbl tbody tr.post td{background:light-dark(#f7f8fc,#121a3d)}
+.tbl .se{color:var(--mut)}
+.tbl tfoot td{font-size:13px;color:var(--mut);border-bottom:0;padding-top:10px}
+.chart{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .ax{stroke:var(--line)}.chart .zero{stroke:var(--ink);stroke-width:1}
+.chart text{font:12px Inter,sans-serif;fill:var(--mut)}
+.chart .ci{stroke:light-dark(#14286b,#b8c8f5);stroke-width:3;stroke-linecap:round}
+.chart .pt{fill:var(--red);stroke:var(--bg);stroke-width:2}
+.chart .ref{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.chart .band1850{fill:light-dark(#f2f4fa,#141d42)}
+.eqn{font:15px/1.7 Georgia,serif;background:var(--soft);border-left:3px solid var(--blue);padding:8px 12px;max-width:none;overflow-x:auto;white-space:nowrap}
+.mapband{background:var(--blue);color:#fff;border-top:1px solid rgba(255,255,255,.14)}
+.mapband h2{color:#fff}.mapband .lede{color:#d7def3}.mapband .how-to{color:#b9c4e4}.mapband .how-to b{color:#fff}
+.figpanel{background:#d3e0f4;border-radius:12px;padding:14px 14px 6px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:8px}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.lcap{font:600 12px/1.3 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b9c4e4;margin:6px 0 10px}
+.plist2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.plist2 h3{margin:0 0 6px;font-size:19px;color:#fff}
+.plist2 ul{list-style:none;padding:0;margin:0;font-size:14px;max-width:none}
+.plist2 li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid rgba(255,255,255,.16);padding:5px 4px;margin:0;cursor:default;border-radius:3px;color:#e8ecf7}
+.plist2 li:hover,.plist2 li.act{background:rgba(255,255,255,.12)}
+.plist2 li i{width:12px;height:12px;border-radius:3px;display:block;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+@media(max-width:600px){.plist2{grid-template-columns:minmax(0,1fr);gap:8px}nav b{display:none}}
+.plist2 li .n{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;color:#b9c4e4}
+.plist2 li.east .n{font-size:12px}
+.plist2.s-west li.east{display:none}
+.mapband .notes{margin-top:14px;color:#b9c4e4}.mapband .notes b{color:#fff}
+.hint{font-size:13px;color:var(--mut);margin:-4px 0 12px}
+.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover td,.tbl tbody tr.hl td{background:#fff3c4}
+.tbl tbody tr:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.chart .pt.hl{stroke:#f5b700;stroke-width:3}.chart .hit{fill:transparent;cursor:pointer}
+.chart .mark{stroke:#c99400;stroke-width:2;stroke-dasharray:4 3}.chart .marklab{fill:#9a7400;font-weight:600}
+.notes b{color:var(--ink)}
+details.model{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+details.model summary{cursor:pointer;font:600 15px/1.4 Spectral,Georgia,serif;color:var(--ink)}
+footer a{color:#fff}
+footer p{max-width:none}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><b>Napoleon’s reforms</b><a href="#summary">Summary</a><a href="#map">The map</a><a href="#results">The results</a><a href="#questions">Test yourself</a></div></nav>
+
+<section class="band hero" id="summary">
+<div class="wrap">
+<div>
+<p class="eyebrow">A replication of Acemoglu et al. (2011)</p>
+<h1>Did Napoleon’s reforms help Germany grow?</h1>
+<p class="dek">Between 1792 and 1815, French occupation brought major legal and economic reforms to parts of Germany, including the abolition of serfdom and guild restrictions. France picked these regions for war aims, not growth prospects.</p>
+</div>
+<aside class="brief" aria-label="The paper in brief">
+<div class="hd"><b>The paper in brief</b><span class="tag">American Economic Review, 2011</span></div>
+<h3>The question</h3>
+<p>Can reforms imposed by a foreign power promote long-term economic growth?</p>
+<h3>How they test it</h3>
+<p>They follow 19 German territories from 1700 to 1900, using the share of people living in cities as a measure of prosperity, and compare those that France ruled for longer, and so reformed earlier, with the rest.</p>
+<h3>What they found</h3>
+<ol class="take">
+<li><span><b>Earlier reforms, faster growth.</b> Regions that adopted reforms earlier urbanised faster after 1850.</span></li>
+<li><span><b>No harm done.</b> Reforms imposed by force did not hold the occupied regions back.</span></li>
+<li><span><b>Benefits take time.</b> The gains emerged decades after the reforms were introduced.</span></li>
+<li><span><b>Our replication.</b> We reproduced the main result: earlier reforms were linked to a larger share of people living in cities, a measure of economic development.</span></li>
+</ol>
+<p class="how"><b>How certain are we?</b> Other factors, including access to coal and markets, may also explain some of the growth.</p>
+</aside>
+</div>
+</section>
+
+<section class="band mapband" id="map"><div class="wrap">
+<h2>Where France ruled, and where it did not</h2>
+<p class="lede">The study compares 19 German territories. Eight were occupied by France for between 3 and 19 years; eleven were never occupied. The paper’s main results use the 13 territories west of the river Elbe; the six east of it are added as a check.</p>
+<p class="how-to">Use the switches above the map. <b>Years of French rule</b> shows who was occupied and for how long. <b>Reforms in force</b> shows, year by year, how many of the four reforms each territory had, including those it lost after 1815: press Play to watch 1780 to 1900, or drag the slider. Hover over or tap a territory, or a name in the lists, for details.</p>
+<div class="mapgrid">
+<div class="figpanel"><iframe id="mapframe" src="french-rule-map.html" title="Interactive map: where France ruled, and which reforms were in force from 1780 to 1900"></iframe></div>
+<div>
+<p class="lcap" id="lcap">Years of French rule</p>
+<div class="plist2" id="plist2"></div>
+<p class="notes"><b>The numbers in the cards.</b> The effect shown for each territory is our estimate from the paper’s main analysis (Table 6, column 1): about 0.64 percentage points more of the population living in cities by 1900 for each year of French rule. It is an average, and it measures the effect of the reforms only if French rule changed city growth through the reforms alone and was not itself tied to other causes of growth (the instrumental-variable assumptions).</p>
+<p class="notes"><b>The four reforms.</b> A written civil code, the end of serfdom, the right to buy out feudal dues and the end of guild privileges. Dates, including reforms withdrawn after 1815 and restored later, follow the authors’ coding; as in the paper, the Prussian code of 1794 is not counted, and 1900 marks the German Civil Code, which applied everywhere. The paper’s reform index adds up how long each reform had been in force, so reforms that came early and lasted count most.</p>
+<p class="notes"><b>The map itself.</b> Borders and rivers are approximate: each territory is rebuilt from the modern districts that lay within it in the 19th century, and small enclaves are not shown. Years of French rule in the cards are approximate, derived from the authors’ data. France is shown in sand for orientation.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+<h2>Year by year: when did the occupied regions pull ahead?</h2>
+<p class="lede">For each year in the data, the table shows how much more urban a territory became, compared with 1700, for every extra year it spent under French rule. Before 1850 the numbers are negative or close to zero, and none can be told apart from zero: the occupied regions were not already pulling ahead. From 1875 the numbers turn positive and keep growing towards 1900. With so few territories each number on its own is uncertain, so the test at the foot of the table looks at the years after 1800 together.</p>
+<div class="ctl" role="group" aria-label="Choose the estimates">
+<span><span class="lab">Territories</span><span class="seg"><button type="button" data-k="sample" data-v="west" aria-pressed="true">West of the Elbe (13)</button><button type="button" data-k="sample" data-v="all" aria-pressed="false">All 19</button></span></span>
+<span><span class="lab">Count each territory</span><span class="seg"><button type="button" data-k="w" data-v="w" aria-pressed="true">By its population in 1750</button><button type="button" data-k="w" data-v="u" aria-pressed="false">Equally</button></span></span>
+</div>
+<p class="hint">Hover over a year in the table or the chart to find it in the other; click it to see that year on the map above.</p>
+<div class="res">
+<div>
+<table class="tbl" id="t3">
+<caption id="t3cap"></caption>
+<thead><tr><th scope="col">Year</th><th scope="col">Our estimate</th><th scope="col">Standard error</th><th scope="col">Published estimate</th></tr></thead>
+<tbody></tbody>
+<tfoot><tr><td colspan="4" id="t3foot"></td></tr></tfoot>
+</table>
+<p class="notes"><b>What is measured.</b> The share of the population living in cities of more than 5,000 inhabitants, in percent. Each estimate is the change since 1700, in percentage points, for one more year of French rule.</p>
+<p class="notes"><b>How to read the uncertainty.</b> The standard error says how precise an estimate is: the true value is likely to lie within about two standard errors of it. In the chart, the bars are the estimate plus or minus about 2.2 standard errors (2.1 with all 19 territories), slightly wider than the usual 1.96 because there are so few territories.</p>
+<p class="notes"><b>How the comparison works.</b> It follows the same territories over time, setting aside permanent differences between them and changes shared by all of them in a given year (territory and year fixed effects), and it allows for related ups and downs within each territory (standard errors clustered by territory). “Published” is the paper’s Table 3; our estimates come from the authors’ data and the code in the repository.</p>
+<details class="model"><summary>The model behind the table, for the questions below</summary>
+<p class="notes" style="font-size:14px">The authors exploit the variation in institutional reform created by the French Revolution in Europe, within Germany, to investigate the consequences of radical, externally imposed reforms on subsequent economic growth. The table reports this basic reduced-form regression model:</p>
+<p class="eqn">u<sub>jt</sub> = d<sub>t</sub> + δ<sub>j</sub> + Σ<sub>τ ∈ pre</sub> α<sub>τ</sub> × d<sub>τ</sub> × I<sub>j</sub> + Σ<sub>τ ∈ post</sub> α<sub>τ</sub> × d<sub>τ</sub> × I<sub>j</sub> + ε<sub>jt</sub></p>
+<p class="notes" style="font-size:14px">where u<sub>jt</sub> is the urbanization rate in polity j at time t, d<sub>t</sub> represents a full set of time effects, δ<sub>j</sub> denotes a full set of polity fixed effects, I<sub>j</sub> is the treatment variable, which corresponds to the number of years of French presence, α<sub>τ</sub> are the coefficients we are interested in, and ε<sub>jt</sub> is the error term. The set pre includes the years 1750 and 1800, and post includes 1850, 1875 and 1900.</p>
+</details>
+</div>
+<figure class="chart" aria-labelledby="chcap" style="margin:0">
+<figcaption id="chcap" style="font-size:13px;color:var(--mut);margin-bottom:6px">The same estimates as a chart. Each dot is an estimate, and its bar shows the range of values compatible with the data (95% interval); 1700 is the starting point, set at zero.</figcaption>
+<svg id="t3chart" viewBox="0 0 560 330" role="img" aria-label="Estimates by year with 95% intervals"></svg>
+</figure>
+</div>
+</div></section>
+
+<section class="band alt" id="questions"><div class="wrap">
+<h2>Test yourself: three exam-style questions</h2>
+<p class="sub">Each question is harder than the last.</p>
+<ol class="qs">
+<li>
+<div class="qh"><span class="no">1</span><span class="qt">Was French occupation really exogenous?</span><span class="lv">Warm-up</span></div>
+<p><small>Topic 2b · Sources of bias</small></p>
+<p>The authors work under the hypothesis that French occupation was “econometrically exogenous” (Assumption 2). We know that this assumption is hard to satisfy, as there are plenty of things which can go wrong or get overlooked. Write down the three potential bias sources that we have discussed during our lectures and suggest way(s) to solve one of them. Be concise.</p>
+</li>
+<li>
+<div class="qh"><span class="no">2</span><span class="qt">Reading the year-by-year estimates</span><span class="lv">Intermediate</span></div>
+<p><small>Topics 1c&#8211;1d · Interpretation and hypothesis testing; Topic 2d · Panel data</small></p>
+<p>Consider the OLS results presented in column (1) in the table above. Interpret the coefficient for the year 1875. What is the predicted difference in the urbanization rate in 1875 between a polity with 19 years of French presence (such as the Rhineland) and one without, relative to their difference in 1700? Is it statistically significant at the 5% level?</p>
+</li>
+<li>
+<div class="qh"><span class="no">3</span><span class="qt">Coal and the industrial revolution</span><span class="lv">Challenge</span></div>
+<p><small>Topics 2b and 2d · Sources of bias; Panel data</small></p>
+<p>In an attempt to immerse yourself in the historical context of this paper, you remember an important economic shift: the industrial revolution, which in Germany took off after the French presence. Considering that industrialization was heavily powered by coal, you obtain information on the presence of coal in each region. How do you think including these new data would influence the coefficients from the original results? Explain in three sentences.</p>
+</li>
+</ol>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p class="foot">A student project for Empirical Methods, University of Zurich, autumn 2026 · Based on Acemoglu, Cantoni, Johnson &amp; Robinson (2011), “The Consequences of Radical Reform: The French Revolution”, <i>American Economic Review</i> 101(7): 3286–3307, <a href="https://doi.org/10.1257/aer.101.7.3286">doi:10.1257/aer.101.7.3286</a> · Data: the authors’ replication package, <a href="https://doi.org/10.3886/E112481V1">openICPSR 112481</a> · Code: <a href="https://github.com/eduardobifulco/acjr2011-replication/tree/Problem-Set-4">GitHub</a></p>
+</div></footer>
+
+<script src="site-data.js"></script>
+<script>
+(function(){
+  // Map frame: grow to the height of the graphic
+  var f=document.getElementById('mapframe');
+  window.addEventListener('message',function(e){if(f&&e.source===f.contentWindow&&e.data&&e.data.type==='french-rule-map:height'){f.style.height=e.data.height+'px';}});
+  var S=window.SITE_DATA; if(!S) return;
+  var st={sample:'west',w:'w'}, Y=S.years, COL={west_w:1,west_u:2,all_w:3,all_u:4}, HL=null;
+  var MS={view:'fr',year:1780,sample:'all',act:null};
+  var f3=function(x){return (x<0?'−':'')+Math.abs(x).toFixed(3)};
+  var fp=function(x){var a=Math.abs(x),d=(String(a).split('.')[1]||'').length;return (x<0?'−':'')+a.toFixed(Math.max(3,d))};
+  var cur=function(){return S.table3[st.sample+'_'+st.w]};
+  var mapYear=function(){return MS.view==='ref'&&Y.indexOf(MS.year)>=0?MS.year:null};
+  // Links: table <-> chart (hover), table/chart -> map (click), map -> table/chart (year)
+  function goMap(yr){if(f&&f.contentWindow)f.contentWindow.postMessage({type:'french-rule-map:set',view:'ref',year:yr},'*');var m=document.getElementById('map');if(m)m.scrollIntoView({behavior:'smooth'});}
+  function marks(){
+    var on=function(yr){return yr!==null&&(yr===HL||yr===mapYear())};
+    document.querySelectorAll('#t3 tbody tr').forEach(function(r){r.classList.toggle('hl',on(+r.getAttribute('data-y')))});
+    document.querySelectorAll('#t3chart .pt').forEach(function(c){var yr=+c.getAttribute('data-y');c.classList.toggle('hl',on(yr));c.setAttribute('r',on(yr)?8:6)});
+  }
+  function table(){
+    var key=st.sample+'_'+st.w, d=cur();
+    document.getElementById('t3cap').textContent='Column ('+COL[key]+') of the paper’s Table 3: '+(st.sample==='west'?'territories west of the Elbe':'all 19 territories')+', '+(st.w==='w'?'each counted by its population in 1750':'every territory counted equally');
+    var tb='';
+    for(var i=0;i<Y.length;i++){tb+='<tr data-y="'+Y[i]+'" tabindex="0" class="'+(Y[i]>1800?'post':'')+'"><td>'+Y[i]+'</td><td>'+f3(d.b[i])+'</td><td class="se">'+d.se[i].toFixed(3)+'</td><td class="se">'+fp(d.paper_b[i])+'</td></tr>';}
+    document.querySelector('#t3 tbody').innerHTML=tb;
+    var pj=d.p_joint;
+    document.getElementById('t3foot').innerHTML='Territories: '+d.polities+' · Observations: '+d.n+' · The years after 1800 taken together: <i>p</i> = '+pj.toFixed(3)+' (published: '+d.paper_p.toFixed(3)+'). Results this far from zero would come up about '+Math.max(1,Math.round(pj*100))+' times in 100 if French rule had made no difference.';
+  }
+  function chart(){
+    var d=cur(), W=560,H=330,L=48,R=16,T=18,B=40,yrs=[1700].concat(Y),lo=-1.4,hi=1.8;
+    var x=function(t){return L+(t-1700)/200*(W-L-R)}, y=function(v){return T+(hi-v)/(hi-lo)*(H-T-B)};
+    var g='<rect class="band1850" x="'+x(1825)+'" y="'+T+'" width="'+(x(1900)-x(1825)+12)+'" height="'+(H-T-B)+'"/>';
+    [-1,-0.5,0,0.5,1,1.5].forEach(function(v){g+='<line class="'+(v===0?'zero':'ax')+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+(v>0?'+':'')+v+'</text>';});
+    yrs.forEach(function(t){g+='<text x="'+x(t)+'" y="'+(H-B+20)+'" text-anchor="middle">'+t+'</text>';});
+    g+='<text x="'+(x(1825)+6)+'" y="'+(T+14)+'">after French rule</text>';
+    if(MS.view==='ref'){var mx=x(Math.max(1700,Math.min(1900,MS.year)));g+='<line class="mark" x1="'+mx+'" x2="'+mx+'" y1="'+T+'" y2="'+(H-B)+'"/><text class="marklab" x="'+(mx+(MS.year>1860?-6:6))+'" y="'+(H-B-8)+'" text-anchor="'+(MS.year>1860?'end':'start')+'">map: '+MS.year+'</text>';}
+    g+='<circle class="ref" cx="'+x(1700)+'" cy="'+y(0)+'" r="5"/>';
+    for(var i=0;i<Y.length;i++){var h=d.tcrit*d.se[i];g+='<line class="ci" x1="'+x(Y[i])+'" x2="'+x(Y[i])+'" y1="'+y(d.b[i]-h)+'" y2="'+y(d.b[i]+h)+'"/><circle class="pt" data-y="'+Y[i]+'" cx="'+x(Y[i])+'" cy="'+y(d.b[i])+'" r="6"/><circle class="hit" data-y="'+Y[i]+'" cx="'+x(Y[i])+'" cy="'+y(d.b[i])+'" r="16"><title>'+Y[i]+': click to see it on the map</title></circle>';}
+    document.getElementById('t3chart').innerHTML=g;
+  }
+  function draw(){table();chart();marks();}
+  var tbody=document.querySelector('#t3 tbody'), svg=document.getElementById('t3chart');
+  var over=function(e){var t=e.target.closest('[data-y]');var yr=t?+t.getAttribute('data-y'):null;if(yr!==HL){HL=yr;marks();}};
+  var out=function(){HL=null;marks();};
+  var click=function(e){var t=e.target.closest('[data-y]');if(t)goMap(+t.getAttribute('data-y'));};
+  [tbody,svg].forEach(function(el){el.addEventListener('pointerover',over);el.addEventListener('pointerleave',out);el.addEventListener('click',click);});
+  tbody.addEventListener('keydown',function(e){if(e.key==='Enter'){var t=e.target.closest('[data-y]');if(t)goMap(+t.getAttribute('data-y'));}});
+
+  // Lists of territories, in sync with the map in the frame
+  var SH={'Rhineland':'Rhineland','Mark':'Mark','Westphalia without Mark':'Westphalia','Bavarian Palatinate':'Palatinate','Brunswick':'Brunswick','Hanover':'Hanover','Saxony Province':'Prussian Saxony','Pomerania without Swedish Pomerania':'Pomerania','Silesia':'Silesia','Wuerttemberg':'Württemberg','Baden':'Baden','Bavaria Old':'Old Bavaria','Saxony':'Saxony','Brandenburg':'Brandenburg','Schleswig-Holstein':'Schleswig-Holstein','Hessen-Darmstadt, right of the Rhine':'Hesse-Darmstadt','Hessen-Kassel':'Hesse-Kassel','East Prussia':'East Prussia','Mecklenburg-Schwerin':'Mecklenburg'};
+  var RCOL=['#eceef3','#c9d5f3','#8ea7e4','#4b6cc8','#14286b'], RKEYS=['code','serf','dues','guilds'];
+  var inF=function(t,a){return !!a&&((a[0]>0&&t>=a[0]&&(a[1]===0||t<a[1]))||(a[2]>0&&t>=a[2]))};
+  var nRef=function(r,t){return RKEYS.reduce(function(s,k){return s+(inF(t,r[k])?1:0)},0)};
+  var sw=function(r){if(MS.view==='ref')return RCOL[nRef(r,MS.year)];if(r.fp>0)return 'color-mix(in srgb,#d7263d '+Math.round(40+60*r.fp/19)+'%,#fff)';return r.west?'#8fb58a':'#bcd6b8'};
+  var lab=function(r){if(MS.view==='ref')return nRef(r,MS.year)+' of 4';if(r.fp>0)return r.fp+' yrs';return r.west?'':'east of Elbe'};
+  var P=S.reforms.slice(), occ=P.filter(function(r){return r.fp>0}).sort(function(a,b){return b.fp-a.fp}), non=P.filter(function(r){return r.fp===0}).sort(function(a,b){return (b.west-a.west)||a.name.localeCompare(b.name)});
+  var box=document.getElementById('plist2'), cap=document.getElementById('lcap');
+  var li=function(r){return '<li data-n="'+r.name+'" class="'+(r.west?'':'east')+(MS.act===r.name?' act':'')+'"><i style="background:'+sw(r)+'"></i><span>'+SH[r.name]+'</span><span class="n">'+lab(r)+'</span></li>'};
+  function lists(){
+    box.innerHTML='<div><h3>Occupied by France</h3><ul>'+occ.map(li).join('')+'</ul></div><div><h3>Never occupied</h3><ul>'+non.map(li).join('')+'</ul></div>';
+    box.classList.toggle('s-west',MS.sample==='west');
+    cap.textContent=MS.view==='ref'?'Reforms in force in '+MS.year+', out of four':'Years of French rule';
+  }
+  var send=function(n){if(f&&f.contentWindow)f.contentWindow.postMessage({type:'french-rule-map:hover',name:n},'*')};
+  box.addEventListener('pointerover',function(e){var t=e.target.closest('li[data-n]');send(t?t.getAttribute('data-n'):null)});
+  box.addEventListener('pointerleave',function(){send(null)});
+  window.addEventListener('message',function(e){if(f&&e.source===f.contentWindow&&e.data&&e.data.type==='french-rule-map:state'){var d=e.data;if(d.view!==MS.view||d.year!==MS.year||d.sample!==MS.sample||d.act!==MS.act){var yc=d.view!==MS.view||d.year!==MS.year;MS={view:d.view,year:d.year,sample:d.sample,act:d.act};lists();if(yc){chart();marks();}}}});
+  lists();
+  document.querySelectorAll('[data-k]').forEach(function(b){b.addEventListener('click',function(){st[b.dataset.k]=b.dataset.v;document.querySelectorAll('[data-k="'+b.dataset.k+'"]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});draw();});});
+  draw();
+})();
+</script>
+</body>
+</html>
